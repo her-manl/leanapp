@@ -50,9 +50,12 @@
       font-family: var(--font-body);
       font-size: 15px;
       line-height: 1.4;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
     }
+
+    /* Only the page itself scrolls. `clip` hides sideways overflow without
+       turning body into a second scroll box, which breaks touch scrolling
+       on some phones. */
+    body { overflow-x: clip; }
 
     .tabular { font-variant-numeric: tabular-nums; }
 
@@ -919,11 +922,20 @@
        Deep navy night sky, bright blue pill buttons, soft glowing cards,
        rounded display type. Inspired by big entertainment portals; no
        third-party logos, fonts or artwork are used. */
-    html, body {
+    html { background: #0a1230; }
+    body { background: transparent; }
+
+    /* Night-sky backdrop on its own fixed layer (background-attachment: fixed
+       is unreliable on phones and can stall scrolling). */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background:
         radial-gradient(120% 60% at 50% -10%, #23397f 0%, rgba(35, 57, 127, 0) 60%),
         linear-gradient(180deg, #0d1840 0%, #0a1230 45%, #070c22 100%);
-      background-attachment: fixed;
     }
 
     .app-shell { background: transparent; }

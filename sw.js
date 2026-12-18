@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever you want phones to drop every old cached file at once.
-const CACHE_VERSION = 'v2'
+const CACHE_VERSION = 'v3'
 const CACHE_NAME = `leanlift-offline-${CACHE_VERSION}`
 const CORE_ASSETS = [
   './',
